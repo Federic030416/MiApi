@@ -1,0 +1,17 @@
+## Carpetas generadas automaticamente - no deben subirse a Git
+bin/
+obj/
+
+## Archivos de configuracion local de Visual Studio
+*.user
+.vs/
+
+## Archivo de datos generado en tiempo de ejecucion
+personas.txt
+
+## Logs
+*.log
+
+## Variables de entorno / secretos
+.env
+appsettings.Development.json
