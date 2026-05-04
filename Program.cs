@@ -1,43 +1,40 @@
-using MiApi.Services;
+using MiApi.Application.Services;
+using MiApi.Domain.Interfaces;
+using MiApi.Infrastructure.Persistence;
+using MiApi.Infrastructure.ExternalServices;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Registrar los controllers
 builder.Services.AddControllers();
 
-// Registrar los servicios con inyeccion de dependencias
-// Singleton: una sola instancia para todos los requests (necesario para que la memoria persista entre requests)
-builder.Services.AddSingleton<PersonaMemoriaService>();
-// Scoped: una instancia por request (el archivo se lee/escribe en cada operacion)
-builder.Services.AddScoped<PersonaArchivoService>();
+// --- Application: servicios de logica de negocio ---
+builder.Services.AddScoped<PersonaService>();
+builder.Services.AddScoped<LanzamientoService>();
 
-// Configurar Swagger para documentacion y pruebas de la API
+// --- Infrastructure: repositorios y providers ---
+// Para cambiar de memoria a archivo, solo cambia esta linea:
+// builder.Services.AddScoped<IPersonaRepository, PersonaArchivoRepository>();
+builder.Services.AddSingleton<IPersonaRepository, PersonaMemoriaRepository>();
+builder.Services.AddScoped<ILanzamientoRepository, LanzamientoArchivoRepository>();
+builder.Services.AddHttpClient<ISpaceXProvider, SpaceXProvider>();
+
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(opciones =>
+builder.Services.AddSwaggerGen(c =>
 {
-    opciones.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
+    c.SwaggerDoc("v3", new Microsoft.OpenApi.Models.OpenApiInfo
     {
-        Title = "API de Personas",
-        Version = "v1",
-        Description = "API RESTful con CRUD completo para gestionar personas. " +
-                      "Incluye dos endpoints: uno SIN persistencia (memoria) y otro CON persistencia (archivo .txt)"
+        Title = "MiApi",
+        Version = "v3"
     });
-
-    // Incluir los comentarios XML para que Swagger muestre la documentacion de los metodos
-    var archivoXml = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
-    var rutaXml = Path.Combine(AppContext.BaseDirectory, archivoXml);
-    if (File.Exists(rutaXml))
-        opciones.IncludeXmlComments(rutaXml);
 });
 
 var app = builder.Build();
 
-// Habilitar Swagger siempre (incluso en produccion para que el entrevistador lo vea)
 app.UseSwagger();
-app.UseSwaggerUI(opciones =>
+app.UseSwaggerUI(c =>
 {
-    opciones.SwaggerEndpoint("/swagger/v1/swagger.json", "API de Personas v1");
-    opciones.RoutePrefix = string.Empty; // Swagger abre en la raiz: http://localhost:5000/
+    c.SwaggerEndpoint("/swagger/v3/swagger.json", "MiApi v3");
+    c.RoutePrefix = string.Empty;
 });
 
 app.UseHttpsRedirection();

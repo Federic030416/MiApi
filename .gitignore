@@ -6,12 +6,12 @@ obj/
 *.user
 .vs/
 
-## Archivo de datos generado en tiempo de ejecucion
+## Archivos de datos generados en tiempo de ejecucion
 personas.txt
+lanzamientos.txt
 
 ## Logs
 *.log
 
 ## Variables de entorno / secretos
 .env
-appsettings.Development.json

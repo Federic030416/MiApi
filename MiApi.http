@@ -1,6 +1,107 @@
 @MiApi_HostAddress = http://localhost:5104
 
-GET {{MiApi_HostAddress}}/weatherforecast/
+### Obtener todas las personas (memoria)
+GET {{MiApi_HostAddress}}/api/memoria/personas
 Accept: application/json
+
+###
+
+### Obtener persona por ID (memoria)
+GET {{MiApi_HostAddress}}/api/memoria/personas/1
+Accept: application/json
+
+###
+
+### Crear persona (memoria)
+POST {{MiApi_HostAddress}}/api/memoria/personas
+Content-Type: application/json
+
+{
+  "nombre": "Carlos",
+  "apellido": "Ramirez",
+  "dni": "98765432",
+  "email": "carlos.ramirez@email.com",
+  "edad": 28,
+  "ciudad": "Medellin",
+  "pais": "Colombia",
+  "direccion": "Carrera 45 # 10-20",
+  "productos": ["Celular", "Tablet"]
+}
+
+###
+
+### Actualizar persona (memoria)
+PUT {{MiApi_HostAddress}}/api/memoria/personas/1
+Content-Type: application/json
+
+{
+  "nombre": "Carlos",
+  "apellido": "Ramirez Actualizado",
+  "dni": "98765432",
+  "email": "carlos.nuevo@email.com",
+  "edad": 29,
+  "ciudad": "Bogota",
+  "pais": "Colombia",
+  "direccion": "Calle 100 # 15-30",
+  "productos": ["Celular", "Laptop"]
+}
+
+###
+
+### Eliminar persona (memoria)
+DELETE {{MiApi_HostAddress}}/api/memoria/personas/1
+
+###
+
+### Obtener todas las personas (archivo)
+GET {{MiApi_HostAddress}}/api/archivo/personas
+Accept: application/json
+
+###
+
+### Obtener persona por ID (archivo)
+GET {{MiApi_HostAddress}}/api/archivo/personas/1
+Accept: application/json
+
+###
+
+### Crear persona (archivo)
+POST {{MiApi_HostAddress}}/api/archivo/personas
+Content-Type: application/json
+
+{
+  "nombre": "Maria",
+  "apellido": "Lopez",
+  "dni": "12345678",
+  "email": "maria.lopez@email.com",
+  "edad": 25,
+  "ciudad": "Bogota",
+  "pais": "Colombia",
+  "direccion": "Calle 123 # 45-67",
+  "productos": ["Laptop", "Auriculares"]
+}
+
+###
+
+### Actualizar persona (archivo)
+PUT {{MiApi_HostAddress}}/api/archivo/personas/1
+Content-Type: application/json
+
+{
+  "nombre": "Maria",
+  "apellido": "Lopez Actualizada",
+  "dni": "12345678",
+  "email": "maria.nueva@email.com",
+  "edad": 26,
+  "ciudad": "Cali",
+  "pais": "Colombia",
+  "direccion": "Avenida 6 # 10-20",
+  "productos": ["Laptop", "Mouse"]
+}
+
+###
+
+### Eliminar persona (archivo)
+DELETE {{MiApi_HostAddress}}/api/archivo/personas/1
 
 ###
